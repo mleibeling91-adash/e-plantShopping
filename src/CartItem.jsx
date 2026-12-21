@@ -9,27 +9,49 @@ const CartItem = ({ onContinueShopping }) => {
 
   // Calculate total amount for all products in the cart
   const calculateTotalAmount = () => {
- 
+    let total = 0;
+
+    cart.forEach((item) => {
+        // substring(1) cuts the dollar symbol
+        // parseFloat(...) converts the string into an integer
+        const cost = parseFloat(item.cost.substring(1));
+        total += cost * item.quantity;
+    });
+    return total;
   };
 
   const handleContinueShopping = (e) => {
-   
+    onContinueShopping(e);
   };
 
-
+  const handleCheckoutShopping = (e) => {
+    alert('Functionality to be added for future reference');
+  };
 
   const handleIncrement = (item) => {
+    // Increase item quantity by 1 in the Redux store
+    dispatch(updateQuantity({ name: item.name, quantity: item.quantity +1}));
   };
 
   const handleDecrement = (item) => {
-   
+    if (item.quantity > 1) {
+        // Decrease item quantity by 1 if more than 1 is in the cart
+        dispatch(updateQuantity({ name: item.name, quantity: item.quantity -1}));
+    } else {
+        // Remove item from the cart if quantity drops to 0
+        dispatch(removeItem(item.name));
+    }
   };
 
   const handleRemove = (item) => {
+    // Remove item from the cart completely
+    dispatch(removeItem(item.name));
   };
 
   // Calculate total cost based on quantity for an item
   const calculateTotalCost = (item) => {
+    const cost = parseFloat(item.cost.substring(1));
+    return cost * item.quantity;
   };
 
   return (
