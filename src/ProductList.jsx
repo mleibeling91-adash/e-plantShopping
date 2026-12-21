@@ -1,13 +1,14 @@
 import React, { useState, useEffect } from 'react';
 import './ProductList.css';
 import CartItem from './CartItem';
-import {useDispatch} from 'react-redux';
+import {useDispatch, useSelector} from 'react-redux';
 import {addItem} from './CartSlice';
 
 function ProductList({ onHomeClick }) {
     const [showCart, setShowCart] = useState(false);
     const [showPlants, setShowPlants] = useState(false); // State to control the visibility of the About Us page
     const [addedToCart, setAddedToCart] = useState({}); // Tracks which products already been added to the cart
+    const cartItems = useSelector ((state) => state.cart.items); // Read current cart items from Redux
     const dispatch = useDispatch();
 
     const plantsArray = [
@@ -267,6 +268,11 @@ function ProductList({ onHomeClick }) {
         }));
     };
 
+    // Check if a product is currently in the Redux cart
+    const isItemInCart = (productName) => {
+        return cartItems.some((item) => item.name === productName);
+    };
+
     return (
         <div>
             <div className="navbar" style={styleObj}>
@@ -306,10 +312,10 @@ function ProductList({ onHomeClick }) {
                                         {/* Display the other details like description and cost of the plant */}
                                         <div className="product-description">{plant.descritpion}</div> {/* Display the plant description */}
                                         <div className="product-cost">{plant.cost}</div> {/* Display the price of the plant */}
-                                        <button className={`product-button ${addedToCart[plant.name] ? 'added-to-cart' : ''}`} 
-                                            disabled={addedToCart[plant.name]} // Disable button once added to cart
+                                        <button className={`product-button ${isItemInCart[plant.name] ? 'added-to-cart' : ''}`} 
+                                            disabled={isItemInCart[plant.name]} // Disable button once added to cart
                                             onClick={() => handleAddToCart(plant)}>
-                                                {addedToCart[plant.name] ? 'Added to Cart' : 'Add to Cart'}
+                                                {isItemInCart[plant.name] ? 'Added to Cart' : 'Add to Cart'}
                                         </button>
                                     </div>
                                 ))}
